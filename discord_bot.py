@@ -50,9 +50,9 @@ async def on_message(message):
 
     # 2. Etiketlenme Kontrolü
     if bot.user.mentioned_in(message):
-        temiz_mesaj = message.content.replace(f"<@!{bot.user.id}>", "").replace(f"<@{bot.user.id}>", "").strip()
+        clean_message = message.content.replace(f"<@!{bot.user.id}>", "").replace(f"<@{bot.user.id}>", "").strip()
 
-        if temiz_mesaj == "":
+        if clean_message == "":
             await message.reply("You tagged me for an empty message?")
         else:
             async with message.channel.typing():
@@ -61,7 +61,7 @@ async def on_message(message):
                 m_sayisi = row[0] if row else 0
 
                 prompt = f"You are an unpredictable Discord assistant, and you generally answer calmly but for users that ask too many questions in a short time, you can go crazy. Kullanıcı: {message.author.name}. " \
-                         f" Question: {temiz_mesaj}"
+                         f" Question: {clean_message}"
                 
                 response = gemini_client.models.generate_content(
                     model="gemini-2.0-flash",
